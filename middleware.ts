@@ -14,7 +14,10 @@
  * tags. If either lookup fails or is slow, the HTML is served untouched. The
  * page still works, it just falls back to the plain title in `index.html`.
  */
-import { COPY_DEFAULTS } from './src/lib/copyKeys'
+// The `.js` extension is required: Vercel runs this file as Node ESM, compiled
+// file-by-file rather than bundled, and Node won't resolve an extensionless
+// import. TypeScript maps `.js` back to `copyKeys.ts` for type-checking.
+import { COPY_DEFAULTS } from './src/lib/copyKeys.js'
 
 export const config = {
   // Page routes only: no file extensions (built assets, images, /index.html
