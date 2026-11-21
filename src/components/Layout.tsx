@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Nav } from './Nav'
 import { Footer } from './Footer'
+import { ScrollHint } from './ScrollHint'
 import { useMetaDescription } from '@/lib/useDocumentTitle'
 
 export function Layout() {
@@ -19,6 +20,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ScrollHint />
     </>
   )
 }

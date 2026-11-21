@@ -72,10 +72,30 @@
 .grid {
   max-width: var(--shell-wide);
   margin: 0 auto;
-  padding: 0 var(--gutter) 110px;
+  padding: 0 var(--gutter) 96px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 26px;
+}
+
+/* With a "Show more" row underneath, the grid hands its bottom spacing to it. */
+.grid--more {
+  padding-bottom: 40px;
+}
+
+.more {
+  max-width: var(--shell-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.moreStatus {
+  font-size: 14px;
+  color: var(--ink-5);
 }
 
 .card {
@@ -166,6 +186,49 @@
 @media (max-width: 620px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* Phones: the niche chips wrapped onto three or four rows and pushed the work
+   below the fold. They become one compact row that scrolls sideways instead,
+   bleeding to the screen edges, with a fade on the right that hints there's
+   more. */
+@media (max-width: 700px) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    padding: 2px var(--gutter) 22px;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filter {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .filterIcon {
+    width: 15px;
+    height: 15px;
+  }
+  .count {
+    font-size: 12px;
+  }
+  .intro {
+    padding-bottom: 28px;
+  }
+  .lede {
+    font-size: 17px;
   }
 }
 

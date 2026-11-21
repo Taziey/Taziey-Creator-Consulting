@@ -1,4 +1,3 @@
-import { useCopy } from '@/lib/useSiteContent'
 import styles from './Skeleton.module.css'
 
 interface SkeletonProps {
@@ -23,11 +22,14 @@ export function Skeleton({ w = '100%', h = 14, radius, className = '' }: Skeleto
 /**
  * Wraps a page's placeholder layout. One `role="status"` for the whole screen
  * keeps screen readers hearing "Loading" once instead of per block.
+ *
+ * The label is fixed rather than an editable copy key. A skeleton is only on
+ * screen *because* the copy hasn't loaded yet, so an editable label could
+ * never be read in time.
  */
 export function SkeletonScreen({ children }: { children: React.ReactNode }) {
-  const copy = useCopy()
   return (
-    <div role="status" aria-busy="true" aria-label={copy('loading.label')} className={styles.screen}>
+    <div role="status" aria-busy="true" aria-label="Loading" className={styles.screen}>
       {children}
     </div>
   )

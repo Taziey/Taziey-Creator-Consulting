@@ -7,7 +7,12 @@ import { fillCopy } from '@/lib/copyKeys'
 import { useCopy } from '@/lib/useSiteContent'
 import styles from './PackagingStrip.module.css'
 
-const STAGGER_MS = 150
+/** How long each state (before, then after) holds before the wipe flips it. */
+const HOLD_MS = 3400
+/** After the wipe lands, the hidden "before" layer fades out under it. */
+const BEFORE_FADE_DELAY_MS = 950
+/** The lift badge pops in once the wipe has mostly crossed. */
+const LIFT_DELAY_MS = 780
 
 interface Props {
   flips: PackagingFlip[]
@@ -16,8 +21,13 @@ interface Props {
 }
 
 /**
- * Before/after packaging wipe. Every card runs the same two-state animation,
- * staggered by index, so the row reads as one sweep rather than four.
+ * Before/after packaging wipe. Every card runs the same two-state animation in
+ * lockstep, with no per-card stagger, so the whole row flips at once.
+ *
+ * Nothing here moves the thumbnails themselves: the wipe is a clip-path and the
+ * fade is opacity. The card used to lift 5px on each reveal. Animating that
+ * transform through fractional-pixel offsets made the browser resample the
+ * images on every loop, so they visibly softened and re-sharpened.
  *
  * A flip linked to a video opens the same detail popup the portfolio grid and
  * the hero carousel open; an unlinked one is inert, since there would be
@@ -27,7 +37,7 @@ export function PackagingStrip({ flips, videos }: Props) {
   const copy = useCopy()
   const { open } = useVideoModal()
   const [tick, setTick] = useState(0)
-  useInterval(() => setTick((t) => t + 1), 3400)
+  useInterval(() => setTick((t) => t + 1), HOLD_MS)
   const revealed = tick % 2 === 1
 
   const videoById = useMemo(() => new Map(videos.map((v) => [v.id, v])), [videos])
@@ -39,8 +49,7 @@ export function PackagingStrip({ flips, videos }: Props) {
         <div className={styles.sub}>{copy('home.packaging.sub')}</div>
       </div>
       <div className={styles.grid}>
-        {flips.map((flip, i) => {
-          const delay = i * STAGGER_MS
+        {flips.map((flip) => {
           const video = flip.videoId ? videoById.get(flip.videoId) : undefined
 
           const frame = (
@@ -49,37 +58,33 @@ export function PackagingStrip({ flips, videos }: Props) {
                 className={`${styles.layer} ${styles.before}`}
                 style={{
                   opacity: revealed ? 0 : 1,
-                  transitionDelay: `${revealed ? delay + 950 : delay}ms`,
+                  transitionDelay: `${revealed ? BEFORE_FADE_DELAY_MS : 0}ms`,
                 }}
               >
                 <ImageSlot
                   src={flip.beforeUrl}
                   placeholder={copy('home.packaging.placeholder_before')}
+                  eager
                 />
               </div>
               <div
                 className={`${styles.layer} ${styles.after}`}
-                style={{
-                  clipPath: revealed ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)',
-                  transitionDelay: `${delay}ms`,
-                }}
+                style={{ clipPath: revealed ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)' }}
               >
                 <ImageSlot
                   src={flip.afterUrl}
                   placeholder={copy('home.packaging.placeholder_after')}
+                  eager
                 />
               </div>
               <div
                 className={styles.seam}
-                style={{ left: revealed ? '100%' : '0%', transitionDelay: `${delay}ms` }}
+                style={{ left: revealed ? '100%' : '0%' }}
                 aria-hidden="true"
               />
               <div
                 className={styles.pill}
-                style={{
-                  background: revealed ? 'var(--accent-deep)' : 'rgba(17,20,23,0.74)',
-                  transitionDelay: `${delay}ms`,
-                }}
+                style={{ background: revealed ? 'var(--accent-deep)' : 'rgba(17,20,23,0.74)' }}
               >
                 {revealed
                   ? copy('home.packaging.label_after')
@@ -90,7 +95,7 @@ export function PackagingStrip({ flips, videos }: Props) {
                 style={{
                   opacity: revealed ? 1 : 0,
                   transform: revealed ? 'none' : 'translateY(150%)',
-                  transitionDelay: `${revealed ? delay + 780 : delay}ms`,
+                  transitionDelay: `${revealed ? LIFT_DELAY_MS : 0}ms`,
                 }}
               >
                 {flip.lift}
@@ -99,15 +104,7 @@ export function PackagingStrip({ flips, videos }: Props) {
           )
 
           return (
-            <div
-              key={flip.id}
-              className={styles.card}
-              data-revealed={revealed}
-              style={{
-                transitionDelay: `${delay}ms`,
-                transform: revealed ? 'translateY(-5px)' : 'none',
-              }}
-            >
+            <div key={flip.id} className={styles.card}>
               {video ? (
                 <button
                   type="button"

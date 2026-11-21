@@ -7,6 +7,8 @@ export interface ContactEnquiry {
   email: string
   channelUrl: string
   niche: string
+  /** The game typed in when the "other" niche option is picked. */
+  nicheOther: string
   message: string
 }
 
@@ -15,8 +17,12 @@ const EMPTY: ContactEnquiry = {
   email: '',
   channelUrl: '',
   niche: '',
+  nicheOther: '',
   message: '',
 }
+
+/** Dropdown value of the "another game" option; its label is editable copy. */
+const OTHER_NICHE = 'Other'
 
 interface Props {
   /** Niche options for the dropdown; comes from site content. */
@@ -60,7 +66,10 @@ export function ContactForm({ niches = [] }: Props) {
           name: values.name,
           email: values.email,
           'Channel link': values.channelUrl,
-          Niche: values.niche || '—',
+          Niche:
+            values.niche === OTHER_NICHE
+              ? `Other: ${values.nicheOther.trim() || '(not given)'}`
+              : values.niche || '—',
           message: values.message,
           botcheck,
         }),
@@ -150,8 +159,21 @@ export function ContactForm({ niches = [] }: Props) {
                 {niche}
               </option>
             ))}
-            <option value="Other">{copy('contact.form.niche_other')}</option>
+            <option value={OTHER_NICHE}>{copy('contact.form.niche_other')}</option>
           </select>
+          {values.niche === OTHER_NICHE && (
+            <input
+              id="cf-niche-other"
+              className={`${styles.input} ${styles.otherInput}`}
+              type="text"
+              name="nicheOther"
+              aria-label={copy('contact.form.niche_other')}
+              placeholder={copy('contact.form.niche_other_placeholder')}
+              value={values.nicheOther}
+              onChange={set('nicheOther')}
+              autoFocus
+            />
+          )}
         </div>
 
         <div className={styles.field}>

@@ -4,10 +4,11 @@ import { useCopy } from './useSiteContent'
 /**
  * Sets the browser tab title from an editable copy key.
  *
- * Called at the top of each page component, before any loading or error return,
- * so the tab is right even while the page is still a skeleton. The title starts
- * at the key's default and re-runs once `site_copy` lands, which is what picks
- * up an admin's edit.
+ * The served HTML already carries the right title for the page it was served
+ * for (injected by `middleware.ts`), so on first load this only confirms it.
+ * It matters on client-side navigation. `useCopy` returns '' until `site_copy`
+ * has loaded, and an empty title is skipped, so the tab never shows a stale
+ * built-in default.
  */
 export function useDocumentTitle(key: string): void {
   const copy = useCopy()
@@ -19,10 +20,9 @@ export function useDocumentTitle(key: string): void {
 }
 
 /**
- * Keeps the `<meta name="description">` in `index.html` in step with the
- * editable value. Lives in the layout rather than per page — the site has one
- * description, and crawlers read the served HTML anyway; this only matters for
- * anything reading the live DOM.
+ * Keeps the description meta tags in step with the editable value for anything
+ * reading the live DOM. Link previews and crawlers don't run JavaScript. They
+ * read the served HTML, which `middleware.ts` fills in from `site_copy`.
  */
 export function useMetaDescription(key = 'meta.description'): void {
   const copy = useCopy()
@@ -30,7 +30,12 @@ export function useMetaDescription(key = 'meta.description'): void {
 
   useEffect(() => {
     if (!description) return
-    const tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (tag) tag.content = description
+    document
+      .querySelectorAll<HTMLMetaElement>(
+        'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]',
+      )
+      .forEach((tag) => {
+        tag.content = description
+      })
   }, [description])
 }

@@ -1,12 +1,17 @@
 import { useMemo, useState } from 'react'
+import { ConsultPanel } from '@/components/ConsultPanel'
 import { ImageSlot } from '@/components/ImageSlot'
 import { PageState } from '@/components/PageState'
 import { useVideoModal } from '@/components/VideoModal'
 import { Skeleton, SkeletonScreen } from '@/components/Skeleton'
 import { fillCopy } from '@/lib/copyKeys'
+import { byViewsDesc } from '@/lib/content'
 import { useCopy, useSiteContent } from '@/lib/useSiteContent'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import styles from './Content.module.css'
+
+/** How many cards the grid shows at first, and how many each "Show more" adds. */
+const PAGE_SIZE = 30
 
 /** Placeholder shaped like the real page — same widths, same grid. */
 function ContentSkeleton() {
@@ -52,6 +57,7 @@ export function Content() {
   useDocumentTitle('meta.title.content')
   const { open } = useVideoModal()
   const [filter, setFilter] = useState<string | null>(null)
+  const [shown, setShown] = useState(PAGE_SIZE)
 
   const counts = useMemo(() => {
     const map = new Map<string, number>()
@@ -69,7 +75,10 @@ export function Content() {
     { key: '__all__', label: allLabel, niche: null },
     ...content.niches.map((n) => ({ key: n.name, label: n.name, niche: n.name, iconUrl: n.iconUrl })),
   ]
-  const visible = content.videos.filter((v) => filter === null || v.niche === filter)
+  // Most-watched first, whichever niche is selected.
+  const matching = byViewsDesc(content.videos.filter((v) => filter === null || v.niche === filter))
+  const visible = matching.slice(0, shown)
+  const hasMore = matching.length > visible.length
 
   return (
     <>
@@ -87,7 +96,18 @@ export function Content() {
               key={tab.key}
               type="button"
               aria-pressed={active}
-              onClick={() => setFilter(tab.niche)}
+              onClick={(event) => {
+                setFilter(tab.niche)
+                // A new niche starts back at the first page.
+                setShown(PAGE_SIZE)
+                // On mobile the chips are one sideways-scrolling row; bring
+                // the picked one fully into view.
+                event.currentTarget.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'nearest',
+                  inline: 'nearest',
+                })
+              }}
               className={`${styles.filter} ${active ? styles['filter--active'] : ''}`}
             >
               {tab.iconUrl && (
@@ -105,40 +125,55 @@ export function Content() {
       {visible.length === 0 ? (
         <div className={styles.empty}>{copy('content.empty')}</div>
       ) : (
-        <section className={styles.grid}>
-          {visible.map((video) => (
-            <article key={video.id} className={styles.card}>
-              {/* The whole card opens the detail popup — the stats come before
-                  the trip to YouTube. */}
-              <button
-                type="button"
-                className={styles.cardButton}
-                onClick={() => open(video)}
-                aria-label={fillCopy(copy('video.details_label'), { title: video.title })}
-              >
-                <div className={styles.thumb}>
-                  <ImageSlot
-                    src={video.thumbnailUrl}
-                    alt={video.title}
-                    placeholder={video.niche || copy('video.thumbnail_placeholder')}
-                  />
-                </div>
-                <div className={styles.body}>
-                  <div className={styles.niche}>{video.niche.toUpperCase()}</div>
-                  <div className={styles.cardTitle}>{video.title}</div>
-                  <div className={styles.meta}>
-                    <span>{video.creator}</span>
-                    <span className={styles.sep}>&bull;</span>
-                    <span>
-                      {video.views} {copy('video.views_suffix')}
-                    </span>
+        <>
+          <section className={`${styles.grid} ${hasMore ? styles['grid--more'] : ''}`}>
+            {visible.map((video) => (
+              <article key={video.id} className={styles.card}>
+                {/* The whole card opens the detail popup — the stats come before
+                    the trip to YouTube. */}
+                <button
+                  type="button"
+                  className={styles.cardButton}
+                  onClick={() => open(video)}
+                  aria-label={fillCopy(copy('video.details_label'), { title: video.title })}
+                >
+                  <div className={styles.thumb}>
+                    <ImageSlot
+                      src={video.thumbnailUrl}
+                      alt={video.title}
+                      placeholder={video.niche || copy('video.thumbnail_placeholder')}
+                    />
                   </div>
-                </div>
+                  <div className={styles.body}>
+                    <div className={styles.niche}>{video.niche.toUpperCase()}</div>
+                    <div className={styles.cardTitle}>{video.title}</div>
+                    <div className={styles.meta}>
+                      <span>{video.creator}</span>
+                      <span className={styles.sep}>&bull;</span>
+                      <span>
+                        {video.views} {copy('video.views_suffix')}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </article>
+            ))}
+          </section>
+
+          {hasMore && (
+            <div className={styles.more}>
+              <button type="button" className="btn btn--ghost" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+                {copy('content.show_more')}
               </button>
-            </article>
-          ))}
-        </section>
+              <div className={styles.moreStatus} aria-live="polite">
+                {fillCopy(copy('content.showing_count'), { shown: visible.length, total: matching.length })}
+              </div>
+            </div>
+          )}
+        </>
       )}
+
+      <ConsultPanel />
     </>
   )
 }

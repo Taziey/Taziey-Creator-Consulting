@@ -55,6 +55,11 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  /* One line of 14.5px text at the body's 1.5 line height — pinned so the
+     loading placeholder occupies exactly the box a real link will. */
+  min-height: calc(1.5em + 18px);
   padding: 9px 15px;
   border-radius: var(--r-pill);
   font-size: 14.5px;

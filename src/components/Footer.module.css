@@ -27,21 +27,33 @@
   flex-wrap: wrap;
 }
 
-.links a,
-.links span {
+/* Anchors (Twitter) and copy buttons (email, Discord) look identical. */
+.link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-}
-
-.links a {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   color: var(--ink-5);
+  cursor: pointer;
+  transition: color 0.18s ease;
 }
 
-.links svg {
+.link svg {
   flex-shrink: 0;
   opacity: 0.85;
 }
-.links a:hover {
+
+.link:hover {
   color: var(--accent-deep);
+}
+
+@media (max-width: 560px) {
+  .inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+  }
 }

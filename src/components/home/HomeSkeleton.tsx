@@ -4,10 +4,17 @@ import styles from './HomeSkeleton.module.css'
 export function HomeSkeleton() {
   return (
     <SkeletonScreen>
-      {/* Mirrors the hero: portrait left, one big frame right. */}
+      {/* Mirrors the hero: headshot + two-line intro left, one big frame right. */}
       <section className={styles.hero}>
         <div className={styles.grid}>
-          <Skeleton w="100%" h="auto" radius="50%" className={styles.portrait} />
+          <div className={styles.intro}>
+            <Skeleton w="100%" h="auto" radius="50%" className={styles.portrait} />
+            <div className={styles.introText}>
+              <Skeleton w="min(210px, 100%)" h={36} />
+              <Skeleton w="min(250px, 100%)" h={15} />
+              <Skeleton w="min(190px, 80%)" h={15} />
+            </div>
+          </div>
           <Skeleton w="100%" h="auto" radius="var(--r-lg)" className={styles.frame} />
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { publicDb } from './supabase'
 import type {
   ContactChannel,
   Creator,
@@ -17,19 +17,40 @@ import type {
  * One round of parallel selects against the public, world-readable tables. The
  * admin editors write to the same tables, so anything saved in /admin shows up
  * here on the next load.
+ *
+ * Goes through the session-less `publicDb` client, and retries a failed or
+ * timed-out round before giving up — see `supabase.ts` for why a single stalled
+ * request used to leave the site loading forever.
  */
 export async function fetchSiteContent(): Promise<SiteContent> {
+  let lastError: unknown
+  for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RETRY_BASE_MS * attempt))
+    try {
+      return await fetchOnce()
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError))
+}
+
+/** Tries before showing the error state, and the back-off step between them. */
+const ATTEMPTS = 3
+const RETRY_BASE_MS = 700
+
+async function fetchOnce(): Promise<SiteContent> {
   const [categories, services, creators, stats, niches, videos, flips, contact, copy] =
     await Promise.all([
-      supabase.from('service_categories').select('*').order('sort_order'),
-      supabase.from('services').select('*').order('sort_order'),
-      supabase.from('creators').select('*').order('sort_order'),
-      supabase.from('stats').select('*').order('sort_order'),
-      supabase.from('niches').select('*').order('sort_order'),
-      supabase.from('videos').select('*').order('sort_order'),
-      supabase.from('packaging_flips').select('*').order('sort_order'),
-      supabase.from('contact_channels').select('*').order('sort_order'),
-      supabase.from('site_copy').select('key, value'),
+      publicDb.from('service_categories').select('*').order('sort_order'),
+      publicDb.from('services').select('*').order('sort_order'),
+      publicDb.from('creators').select('*').order('sort_order'),
+      publicDb.from('stats').select('*').order('sort_order'),
+      publicDb.from('niches').select('*').order('sort_order'),
+      publicDb.from('videos').select('*').order('sort_order'),
+      publicDb.from('packaging_flips').select('*').order('sort_order'),
+      publicDb.from('contact_channels').select('*').order('sort_order'),
+      publicDb.from('site_copy').select('key, value'),
     ])
 
   const failed = [categories, services, creators, stats, niches, videos, flips, contact, copy].find(
@@ -165,6 +186,22 @@ export function heroSlides(videos: Video[]): Video[] {
     }
   }
   return slides.length > 0 ? slides : videos.filter((v) => v.featured)
+}
+
+/**
+ * A display view count — "807K", "1.2M", "12,400" — as a number, for sorting.
+ * Anything unparseable counts as zero, so it sorts last.
+ */
+export function viewCount(views: string): number {
+  const match = views.replace(/,/g, '').trim().match(/^([\d.]+)\s*([kmb])?/i)
+  if (!match) return 0
+  const scale: Record<string, number> = { k: 1e3, m: 1e6, b: 1e9 }
+  return parseFloat(match[1]) * (scale[match[2]?.toLowerCase() ?? ''] ?? 1)
+}
+
+/** Highest view count first. Array sort is stable, so ties keep their admin order. */
+export function byViewsDesc(videos: Video[]): Video[] {
+  return [...videos].sort((a, b) => viewCount(b.views) - viewCount(a.views))
 }
 
 export function channelOfKind(

@@ -95,11 +95,32 @@ const KEYS: CopyKeyDef[] = [
     label: 'Theme toggle — to light',
     default: 'Switch to light mode',
   },
+  {
+    key: 'scroll_hint.label',
+    section: 'Navigation',
+    label: 'Mobile scroll-down arrow label',
+    hint: 'Screen-reader label for the bouncing arrow at the bottom of the screen on phones.',
+    default: 'Scroll down',
+  },
 
   /* ---- Footer ---- */
   { key: 'footer.copy', section: 'Footer', label: 'Copyright line', default: 'Taziey · ©2026' },
 
   /* ---- Home — hero ---- */
+  {
+    key: 'home.hero.greeting',
+    section: 'Home — hero',
+    label: 'Greeting (large line under the headshot)',
+    hint: 'The waving hand sits right after this line.',
+    default: 'Hi, I’m Taz',
+  },
+  {
+    key: 'home.hero.tagline',
+    section: 'Home — hero',
+    label: 'Tagline (smaller line under the greeting)',
+    multiline: true,
+    default: 'Creator consultant and channel manager - helping creators grow since 2022',
+  },
   {
     key: 'home.recent.eyebrow',
     section: 'Home — hero',
@@ -322,6 +343,19 @@ const KEYS: CopyKeyDef[] = [
     label: 'Empty-state message',
     default: 'Nothing published in this niche yet.',
   },
+  {
+    key: 'content.show_more',
+    section: 'Content page',
+    label: '“Show more” button',
+    default: 'Show more',
+  },
+  {
+    key: 'content.showing_count',
+    section: 'Content page',
+    label: 'Count under “Show more”',
+    hint: tokenHint('{shown} and {total}'),
+    default: 'Showing {shown} of {total}',
+  },
 
   /* ---- Contact page ---- */
   { key: 'contact.title', section: 'Contact page', label: 'Heading', default: 'Say hey.' },
@@ -353,16 +387,27 @@ const KEYS: CopyKeyDef[] = [
     default:
       'Working with a manager or editor already? Loop them in on the first message — we’d rather build around your existing team than replace it.',
   },
+
+  /* ---- Contact channels (footer, home CTA, contact page) ---- */
   {
     key: 'contact.email.copy',
-    section: 'Contact page',
-    label: 'Email card — copy hint',
-    default: 'Copy',
+    section: 'Contact channels',
+    label: 'Email — copy tooltip',
+    hint: 'Clicking the email address anywhere on the site copies it.',
+    default: 'Copy email address',
+  },
+  {
+    key: 'contact.discord.copy',
+    section: 'Contact channels',
+    label: 'Discord — copy tooltip',
+    hint: 'Clicking the Discord handle anywhere on the site copies it.',
+    default: 'Copy Discord username',
   },
   {
     key: 'contact.email.copied',
-    section: 'Contact page',
-    label: 'Email card — copied confirmation',
+    section: 'Contact channels',
+    label: 'Copied confirmation',
+    hint: 'Flashes up briefly after the email or Discord handle is copied.',
     default: 'Copied!',
   },
 
@@ -438,7 +483,14 @@ const KEYS: CopyKeyDef[] = [
     key: 'contact.form.niche_other',
     section: 'Contact form',
     label: 'Niche — “other” option',
-    default: 'Something else',
+    hint: 'Last option in the dropdown, under the niches from /admin/niches. Picking it opens a box to type the game.',
+    default: 'Another game you play',
+  },
+  {
+    key: 'contact.form.niche_other_placeholder',
+    section: 'Contact form',
+    label: 'Niche — “other” text box placeholder',
+    default: 'Which game?',
   },
   {
     key: 'contact.form.message_label',
@@ -530,11 +582,11 @@ const KEYS: CopyKeyDef[] = [
 
   /* ---- Loading & error states ---- */
   {
-    key: 'loading.label',
+    key: 'error.retry',
     section: 'Loading & error states',
-    label: 'Skeleton screen-reader label',
-    hint: 'Announced once while a page is still loading its placeholder blocks.',
-    default: 'Loading',
+    label: 'Retry button',
+    hint: 'Shown under any of the messages below.',
+    default: 'Try again',
   },
   {
     key: 'home.error',

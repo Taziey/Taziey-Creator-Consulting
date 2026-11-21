@@ -1,90 +1,77 @@
-import { useEffect, useRef, useState } from 'react'
+import { ChannelAction } from '@/components/ChannelAction'
 import { ChannelIcon } from '@/components/ChannelIcon'
 import { ContactForm } from '@/components/ContactForm'
+import { Skeleton, SkeletonScreen } from '@/components/Skeleton'
 import { channelOfKind } from '@/lib/content'
 import { useCopy, useSiteContent } from '@/lib/useSiteContent'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import type { ContactChannel } from '@/types'
 import styles from './Contact.module.css'
 
-/** Icon, kicker and handle — the inside of every channel card. */
-function CardBody({ channel, handleClass }: { channel: ContactChannel; handleClass: string }) {
-  return (
-    <div className={styles.cardBody}>
-      <span className={styles.icon}>
-        <ChannelIcon kind={channel.kind} size={20} />
-      </span>
-      <div>
-        <div className={styles.kicker}>{channel.blurb}</div>
-        <div className={handleClass}>{channel.handle}</div>
-      </div>
-    </div>
-  )
-}
-
-/** A channel card — an anchor when the row has a link, a plain div when not. */
-function Card({ channel }: { channel: ContactChannel }) {
-  const body = <CardBody channel={channel} handleClass={styles.handle} />
-  return channel.href ? (
-    <a
-      href={channel.href}
-      className={styles.card}
-      target={channel.href.startsWith('http') ? '_blank' : undefined}
-      rel="noreferrer"
-    >
-      {body}
-    </a>
-  ) : (
-    <div className={styles.card}>{body}</div>
-  )
-}
-
-/** How long the "Copied!" confirmation stays up. */
-const COPIED_MS = 1800
-
 /**
- * The email card copies the address rather than opening a mail client — a
- * mailto link does nothing for anyone on webmail, which is most people.
+ * A channel card: icon, kicker and handle. Email and Discord copy their
+ * handle on click, Twitter opens the profile — see `ChannelAction`.
  */
-function EmailCard({ channel }: { channel: ContactChannel }) {
+function Card({ channel, primary = false }: { channel: ContactChannel; primary?: boolean }) {
   const copy = useCopy()
-  const [copied, setCopied] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(channel.handle)
-    } catch {
-      return
-    }
-    setCopied(true)
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setCopied(false), COPIED_MS)
-  }
-
   return (
-    <button
-      type="button"
-      className={`${styles.card} ${styles.primary}`}
-      onClick={onCopy}
-      title={copy('contact.email.copy')}
+    <ChannelAction
+      channel={channel}
+      className={`${styles.card} ${primary ? styles.primary : ''}`.trim()}
     >
-      <CardBody channel={channel} handleClass={styles.handleLg} />
-      <span className={styles.copied} aria-live="polite">
-        {copied && copy('contact.email.copied')}
-      </span>
-    </button>
+      {(copied) => (
+        <>
+          <div className={styles.cardBody}>
+            <span className={styles.icon}>
+              <ChannelIcon kind={channel.kind} size={20} />
+            </span>
+            <div className={styles.cardText}>
+              <div className={styles.kicker}>{channel.blurb}</div>
+              <div className={primary ? styles.handleLg : styles.handle}>{channel.handle}</div>
+            </div>
+          </div>
+          <span className={styles.copied} aria-live="polite">
+            {copied && copy('contact.email.copied')}
+          </span>
+        </>
+      )}
+    </ChannelAction>
+  )
+}
+
+/** Placeholder shaped like the real page. */
+function ContactSkeleton() {
+  return (
+    <SkeletonScreen>
+      <section className={styles.intro}>
+        <div className={styles.skelCenter}>
+          <Skeleton w="min(360px, 70%)" h={64} />
+          <Skeleton w="min(520px, 90%)" h={18} />
+        </div>
+      </section>
+      <div className={styles.body}>
+        <Skeleton w="100%" h={560} radius="var(--r-xl)" />
+        <div className={styles.aside}>
+          <Skeleton w={130} h={13} />
+          <Skeleton w="80%" h={15} />
+          <Skeleton w="100%" h={98} radius="var(--r-lg)" />
+          <div className={styles.pair}>
+            <Skeleton w="100%" h={98} radius="var(--r-lg)" />
+            <Skeleton w="100%" h={98} radius="var(--r-lg)" />
+          </div>
+        </div>
+      </div>
+    </SkeletonScreen>
   )
 }
 
 export function Contact() {
-  // Only the niche dropdown needs content, so the page renders straight away
-  // rather than sitting behind a loading state.
-  const { content } = useSiteContent()
+  const { content, ready } = useSiteContent()
   const copy = useCopy()
   useDocumentTitle('meta.title.contact')
+
+  if (!ready) return <ContactSkeleton />
+
   const channels = content?.contact ?? []
   const email = channelOfKind(channels, 'email')
   const secondary = channels.filter((channel) => channel.kind !== 'email')
@@ -106,7 +93,7 @@ export function Contact() {
             <p className={styles.asideNote}>{copy('contact.aside.note')}</p>
           </div>
 
-          {email && <EmailCard channel={email} />}
+          {email && <Card channel={email} primary />}
 
           <div className={styles.pair}>
             {secondary.map((channel) => (

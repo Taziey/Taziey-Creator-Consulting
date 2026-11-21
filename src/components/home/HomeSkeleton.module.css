@@ -3,20 +3,35 @@
 .hero {
   max-width: var(--shell);
   margin: 0 auto;
-  padding: 64px var(--gutter) 76px;
+  padding: 56px var(--gutter) 76px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(220px, 350px) minmax(0, 1fr);
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
 }
 
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.introText {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
 .portrait {
   aspect-ratio: 1;
-  max-width: clamp(200px, 26vw, 320px);
-  margin: 0 auto;
+  max-width: clamp(180px, 19vw, 240px);
+  flex-shrink: 0;
 }
 
 .frame {
@@ -81,14 +96,24 @@
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 32px;
     align-items: start;
+  }
+  .intro {
+    flex-direction: row;
+    gap: 22px;
+  }
+  .introText {
+    align-items: flex-start;
+  }
+  .portrait {
+    max-width: 128px;
   }
 }
 
 @media (max-width: 900px) {
   .hero {
-    padding: 52px var(--gutter) 64px;
+    padding: 36px var(--gutter) 56px;
   }
   .stripGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -105,6 +130,12 @@
 }
 
 @media (max-width: 620px) {
+  .portrait {
+    max-width: 92px;
+  }
+  .intro {
+    gap: 16px;
+  }
   .stripGrid {
     grid-template-columns: 1fr;
   }

@@ -23,10 +23,11 @@
   gap: 22px;
 }
 
+/* No transform on the card or the frame, ever: anything that moves or scales
+   the thumbnails makes the browser resample them, and they read as blurry
+   until it settles. The reveal is all clip-path, opacity and shadow. */
 .card {
-  /* Lifts rather than scales. A scale resamples the thumbnail for the whole
-     transition and it reads as blur; a translate leaves the pixels alone. */
-  transition: transform 1s var(--ease-out);
+  min-width: 0;
 }
 
 /* Wraps the frame when the flip links to a video, so the whole thumbnail is
@@ -59,24 +60,7 @@
 }
 
 .card:hover .frame,
-.card[data-revealed='true'] /* Wraps the frame when the flip links to a video, so the whole thumbnail is
-   the hit target without nesting the animated layers inside a button. */
-.frameButton {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  border-radius: var(--r-md);
-}
-
-.frameButton:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.frame {
+.card[data-revealed='true'] .frame {
   box-shadow: 0 12px 30px var(--shadow);
 }
 
@@ -144,6 +128,7 @@
 
 .creator {
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .videoTitle {

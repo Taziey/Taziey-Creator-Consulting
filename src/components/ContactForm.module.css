@@ -89,6 +89,11 @@
   box-shadow: 0 0 0 3px rgba(53, 224, 241, 0.28);
 }
 
+/* Opens under the niche dropdown when "another game" is picked. */
+.otherInput {
+  margin-top: 8px;
+}
+
 .select {
   appearance: none;
   padding-right: 42px;

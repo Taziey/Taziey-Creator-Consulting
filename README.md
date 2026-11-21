@@ -25,7 +25,10 @@ src/
     SmartLink.tsx         router Link for a site path, anchor for a URL
     ImageSlot.tsx         image with labelled placeholder for empty CMS rows
     ContactForm.tsx       enquiry form (fields + submit, not yet wired up)
-    PageState.tsx         loading / error shell
+    PageState.tsx         error shell with a retry button
+    ChannelAction.tsx     email/Discord copy their handle, Twitter opens its link
+    ConsultPanel.tsx      consultation-call offer closing /services and /content
+    ScrollHint.tsx        mobile-only scroll-down arrow
     home/                 Hero, PackagingStrip, RecentWork, CreatorRail, StatsRow, ContactCta
   pages/                  Home, Services, Content, Contact, NotFound
   admin/
@@ -40,7 +43,7 @@ src/
     media.ts              Storage helpers: validate, upload with progress, list, delete, usage
     api.ts                CRUD helpers + the video-meta edge function call
   lib/
-    supabase.ts           the publishable-key client
+    supabase.ts           session client (admin) + session-less public client with timeouts
     content.ts            single read seam — one parallel fetch of every table
     useSiteContent.tsx    provider + useCopy(), loaded once above the router
     auth.tsx              session + admin-allowlist state
@@ -54,6 +57,19 @@ src/
 Styling is CSS Modules per component plus the token layer — no CSS framework.
 Dynamic values that animate (transition delays, clip paths, transforms) stay as
 inline styles; everything static lives in the module.
+
+## Served HTML: `middleware.ts`
+
+A Vercel Routing Middleware that rewrites the static `index.html` on every page
+request with the live tab title (per route) and share description from
+`site_copy`. Link previews and crawlers don't run JavaScript, so this is the
+only way an edit in /admin reaches them. It needs `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in the Vercel project's env (already required for the
+build). It doesn't run under `npm run dev`, so locally the tab shows the plain
+fallback title until the page loads.
+
+The site never renders built-in default copy before `site_copy` loads: until
+the first fetch settles, every component shows a skeleton.
 
 ## Backend
 

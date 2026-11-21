@@ -7,6 +7,12 @@ interface Props {
   /** Shown as a hint while the real asset is missing. */
   placeholder?: string
   shape?: 'rect' | 'circle'
+  /**
+   * Load straight away instead of lazily. For images that sit hidden under an
+   * animation (the packaging wipe) and must be fully decoded before it reveals
+   * them, so the reveal never shows a half-loaded frame.
+   */
+  eager?: boolean
 }
 
 /**
@@ -16,7 +22,13 @@ interface Props {
  * imagery is hotlinked from third parties, so a dead URL shouldn't show a
  * broken-image icon.
  */
-export function ImageSlot({ src, alt = '', placeholder = 'image', shape = 'rect' }: Props) {
+export function ImageSlot({
+  src,
+  alt = '',
+  placeholder = 'image',
+  shape = 'rect',
+  eager = false,
+}: Props) {
   const [failed, setFailed] = useState(false)
 
   useEffect(() => setFailed(false), [src])
@@ -28,7 +40,7 @@ export function ImageSlot({ src, alt = '', placeholder = 'image', shape = 'rect'
           className={styles.img}
           src={src}
           alt={alt}
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
         />

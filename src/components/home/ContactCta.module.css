@@ -42,6 +42,13 @@
 /* These rows sit on the accent panel, which is light in both themes — so they
    use the theme-invariant --on-accent-* tokens, never the ink scale. */
 .row {
+  /* Email and Discord rows are copy buttons, Twitter is a link — shed the
+     button chrome so all three read the same. */
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  align-items: center;
   padding: 14px 20px;
   border-radius: var(--r-md);
   font-size: 15px;
@@ -56,10 +63,10 @@
     color 0.18s ease;
 }
 
-a.row:hover {
-  /* Text colour is pinned here so the global `a:hover` rule (higher
-     specificity than `.row`) can't recolour it. An outline row fills solid on
-     hover, which is also what makes the two secondary rows read as buttons. */
+.row:hover {
+  /* Text colour is pinned here so the global `a:hover` rule can't recolour
+     it. An outline row fills solid on hover, which is also what makes the two
+     secondary rows read as buttons. */
   background: var(--on-accent-fill);
   border-color: var(--on-accent-fill);
   color: var(--on-accent-fill-ink);
@@ -70,7 +77,7 @@ a.row:hover {
   border-color: var(--on-accent-fill);
   color: var(--on-accent-fill-ink);
 }
-a.row--primary:hover {
+.row--primary:hover {
   background: var(--on-accent-fill-hover);
   border-color: var(--on-accent-fill-hover);
   color: var(--on-accent-fill-ink);
@@ -83,6 +90,12 @@ a.row--primary:hover {
   min-width: 0;
 }
 
+.handleText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .handle svg {
   flex-shrink: 0;
   opacity: 0.85;
@@ -90,6 +103,7 @@ a.row--primary:hover {
 
 .kind {
   opacity: 0.7;
+  flex-shrink: 0;
 }
 .row--primary .kind {
   opacity: 0.65;
@@ -97,7 +111,15 @@ a.row--primary:hover {
 
 @media (max-width: 700px) {
   .panel {
-    padding: 38px 26px;
+    padding: 38px 22px;
+    gap: 28px;
+  }
+  .channels {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .row {
+    padding: 13px 16px;
   }
   .title {
     font-size: 32px;

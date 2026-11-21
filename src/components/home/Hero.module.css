@@ -1,9 +1,9 @@
-/* The work is the hero. A simple slogan sits to the left, under Taziey's
-   medallion; the frame on the right carries the carousel, its caption and its
+/* The work is the hero. Taziey's headshot and a two-line intro sit on the
+   left; the frame on the right carries the carousel, its caption and its
    controls. */
 .hero {
   position: relative;
-  padding: 64px 0 76px;
+  padding: 56px 0 76px;
   overflow: hidden;
 }
 
@@ -27,7 +27,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(220px, 350px) minmax(0, 1fr);
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
 }
@@ -175,42 +175,34 @@
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-/* ---- portrait ------------------------------------------------------------ */
+/* ---- intro: headshot + greeting ----------------------------------------- */
 
-/* Taziey sits in a medallion rather than standing loose: a dark disc that clips
-   him, so the frame around him is a circle instead of the cutout's own ragged
-   outline. Clipping is also why this can use `taziey.png`: the full cutout's
-   shoulders run off both sides of the source frame, and the circle crops those
-   straight cuts away long before they show. */
-/* Holds the clipped disc and the hand; the hand overhangs the disc's rim, so it
-   can't live inside the clipping element. */
-.portraitWrap {
-  position: relative;
-  width: clamp(200px, 26vw, 320px);
-  margin: 0 auto;
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
 }
 
+/* A circle crops the cutout so the shoulders end on a clean arc rather than
+   the source frame's straight edges. The disc itself is transparent — the page
+   shows through around his head, with only the teal ring framing it. The
+   source has his face in its upper half, so it is nudged down to centre the
+   face, and mirrored so he faces into the page. */
 .portrait {
   position: relative;
-  width: 100%;
+  width: clamp(180px, 19vw, 240px);
   aspect-ratio: 1;
+  flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
-  /* Behind the cutout's transparency, so the disc reads as a solid ground
-     around his hair rather than letting the page through. */
-  background: radial-gradient(circle at 50% 32%, #1d2b31, #0b1114 78%);
+  background: transparent;
   border: 2px solid rgba(53, 224, 241, 0.75);
-  /* Just the teal bloom and a soft lift. The dark spread ring that used to hold
-     the rim off a bright thumbnail reads as a grey band now that the disc sits
-     on the page ground, so it is gone. */
-  box-shadow: 0 0 26px rgba(53, 224, 241, 0.26), 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 26px rgba(53, 224, 241, 0.22);
   pointer-events: none;
 }
 
-/* The source is a square head-and-shoulders frame with his face in the upper
-   half, so it is scaled past the disc and pushed down: that centres the face
-   in the circle and lets the shoulders fill the bottom, where the arc crops
-   them. Mirrored so he faces right, into the page rather than off its edge. */
 .portraitImg {
   position: absolute;
   top: 6%;
@@ -219,39 +211,63 @@
   transform: scaleX(-1);
 }
 
-/* Sits on the disc's lower-right rim. It pivots from the wrist (bottom-left)
-   like a real wave, growing a little as it goes. */
+.hello {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 3.2vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
+
+/* Rides at the end of the greeting. It pivots from the wrist like a real
+   wave, growing a little as it goes. */
 .wave {
-  position: absolute;
-  right: -2%;
-  bottom: 6%;
-  font-size: clamp(54px, 7vw, 84px);
+  display: inline-block;
+  margin-left: 0.22em;
+  font-size: 1.05em;
   line-height: 1;
   transform-origin: 70% 90%;
   cursor: default;
   user-select: none;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
 }
 
-/* Hovering anywhere on the portrait waves the hand, not just the hand itself. */
-.portraitWrap:hover .wave,
+/* Hovering anywhere in the intro waves the hand, not just the hand itself. */
+.intro:hover .wave,
 .wave[data-waving] {
   animation: wave 1.6s var(--ease-inout);
 }
 
 @keyframes wave {
   0% { transform: scale(1) rotate(0deg); }
-  12% { transform: scale(1.3) rotate(-14deg); }
-  26% { transform: scale(1.3) rotate(14deg); }
-  40% { transform: scale(1.3) rotate(-12deg); }
-  54% { transform: scale(1.3) rotate(12deg); }
-  68% { transform: scale(1.3) rotate(-6deg); }
-  84% { transform: scale(1.3) rotate(0deg); }
+  12% { transform: scale(1.25) rotate(-14deg); }
+  26% { transform: scale(1.25) rotate(14deg); }
+  40% { transform: scale(1.25) rotate(-12deg); }
+  54% { transform: scale(1.25) rotate(12deg); }
+  68% { transform: scale(1.25) rotate(-6deg); }
+  84% { transform: scale(1.25) rotate(0deg); }
   100% { transform: scale(1) rotate(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portraitWrap:hover .wave,
+  .intro:hover .wave,
   .wave[data-waving] {
     animation: none;
   }
@@ -259,17 +275,32 @@
 
 /* ---- responsive ---------------------------------------------------------- */
 
+/* One column: the intro turns into a row — headshot beside the two lines —
+   so the carousel still lands near the top of the screen. */
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 32px;
     align-items: start;
+  }
+  .intro {
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    text-align: left;
+  }
+  .portrait {
+    width: 128px;
+  }
+  .tagline {
+    margin: 0;
+    max-width: 40ch;
   }
 }
 
 @media (max-width: 900px) {
   .hero {
-    padding: 52px 0 60px;
+    padding: 36px 0 56px;
   }
   .deck {
     border-radius: var(--r-md);
@@ -277,6 +308,22 @@
 }
 
 @media (max-width: 620px) {
+  .intro {
+    gap: 16px;
+  }
+  .portrait {
+    width: 92px;
+  }
+  .greeting {
+    font-size: 27px;
+  }
+  .tagline {
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .hello {
+    gap: 6px;
+  }
   .caption {
     padding: 0 18px 18px;
     gap: 7px;

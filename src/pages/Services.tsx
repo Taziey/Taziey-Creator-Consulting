@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ConsultPanel } from '@/components/ConsultPanel'
 import { PageState } from '@/components/PageState'
 import { Skeleton, SkeletonScreen } from '@/components/Skeleton'
-import { SmartLink } from '@/components/SmartLink'
 import { useCopy, useSiteContent } from '@/lib/useSiteContent'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import type { Service, ServiceCategory } from '@/types'
@@ -232,38 +232,7 @@ export function Services() {
         ))}
       </section>
 
-      <section className={styles.consult}>
-        <div className={styles.consultPanel}>
-          <div className={styles.consultBody}>
-            <div className={`eyebrow ${styles.eyebrowSpacing}`}>
-              {copy('services.consult.eyebrow')}
-            </div>
-            <h2 className={styles.consultTitle}>{copy('services.consult.title')}</h2>
-            <p className={styles.consultText}>{copy('services.consult.text')}</p>
-            <div className={styles.bullets}>
-              {copy('services.consult.bullets')
-                .split('\n')
-                .map((line) => line.trim())
-                .filter(Boolean)
-                .map((line) => (
-                  <div key={line} className={styles.bullet}>
-                    <span className={styles.arrow}>&rarr;</span> {line}
-                  </div>
-                ))}
-            </div>
-          </div>
-          <div className={styles.priceCol}>
-            <div className={styles.priceRow}>
-              <div className={styles.price}>{copy('services.consult.price')}</div>
-              <div className={styles.per}>{copy('services.consult.per')}</div>
-            </div>
-            <div className={styles.priceNote}>{copy('services.consult.price_note')}</div>
-            <SmartLink to={copy('services.consult.book_href')} className={styles.book}>
-              {copy('services.consult.book_label')}
-            </SmartLink>
-          </div>
-        </div>
-      </section>
+      <ConsultPanel />
     </>
   )
 }

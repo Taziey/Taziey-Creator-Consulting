@@ -1,3 +1,4 @@
+import { ChannelAction } from '@/components/ChannelAction'
 import { ChannelIcon } from '@/components/ChannelIcon'
 import { channelOfKind } from '@/lib/content'
 import { useCopy, useSiteContent } from '@/lib/useSiteContent'
@@ -19,33 +20,24 @@ export function ContactCta() {
           {(['email', 'discord', 'twitter'] as const).map((kind) => {
             const channel = channelOfKind(channels, kind)
             if (!channel) return null
-            const className = `${styles.row} ${
-              kind === 'email' ? styles['row--primary'] : ''
-            }`.trim()
-            const body = (
-              <>
-                <span className={styles.handle}>
-                  <ChannelIcon kind={kind} size={17} />
-                  {channel.handle}
-                </span>
-                <span className={styles.kind}>{channel.label}</span>
-              </>
-            )
-            // A channel with no link — Discord, typically — is a plain row.
-            return channel.href ? (
-              <a
+            return (
+              <ChannelAction
                 key={channel.id}
-                href={channel.href}
-                className={className}
-                target={channel.href.startsWith('http') ? '_blank' : undefined}
-                rel="noreferrer"
+                channel={channel}
+                className={`${styles.row} ${kind === 'email' ? styles['row--primary'] : ''}`.trim()}
               >
-                {body}
-              </a>
-            ) : (
-              <div key={channel.id} className={className}>
-                {body}
-              </div>
+                {(copied) => (
+                  <>
+                    <span className={styles.handle}>
+                      <ChannelIcon kind={kind} size={17} />
+                      <span className={styles.handleText}>{channel.handle}</span>
+                    </span>
+                    <span className={styles.kind} aria-live="polite">
+                      {copied ? copy('contact.email.copied') : channel.label}
+                    </span>
+                  </>
+                )}
+              </ChannelAction>
             )
           })}
         </div>

@@ -75,19 +75,28 @@ export function Hero({ videos }: Props) {
 
       <div className={styles.shell}>
         <div className={styles.grid}>
-          {/* Taziey has the left column to himself, waving at the visitor. */}
-          <div className={styles.portraitWrap} aria-hidden="true">
-            <div className={styles.portrait}>
+          {/* Left column: the headshot, then the two-line intro under it with
+              the hand waving beside the greeting. Hovering anywhere in the
+              column waves the hand. */}
+          <div className={styles.intro}>
+            <div className={styles.portrait} aria-hidden="true">
               <img className={styles.portraitImg} src="/taziey.png" alt="" />
             </div>
-            <span
-              className={styles.wave}
-              key={wave.tick}
-              data-waving={wave.waving || undefined}
-              onAnimationEnd={() => setWave((w) => ({ ...w, waving: false }))}
-            >
-              👋
-            </span>
+            <div className={styles.hello}>
+              <h1 className={styles.greeting}>
+                {copy('home.hero.greeting')}
+                <span
+                  className={styles.wave}
+                  key={wave.tick}
+                  data-waving={wave.waving || undefined}
+                  onAnimationEnd={() => setWave((w) => ({ ...w, waving: false }))}
+                  aria-hidden="true"
+                >
+                  👋
+                </span>
+              </h1>
+              <p className={styles.tagline}>{copy('home.hero.tagline')}</p>
+            </div>
           </div>
 
           {/* Everything the carousel needs lives inside the frame: the caption

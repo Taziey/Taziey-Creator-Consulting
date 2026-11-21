@@ -1,10 +1,24 @@
 import { Link } from 'react-router-dom'
-import { useCopy } from '@/lib/useSiteContent'
+import { Skeleton, SkeletonScreen } from '@/components/Skeleton'
+import { useCopy, useSiteContent } from '@/lib/useSiteContent'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 
 export function NotFound() {
+  const { ready } = useSiteContent()
   const copy = useCopy()
   useDocumentTitle('meta.title.not_found')
+
+  if (!ready) {
+    return (
+      <SkeletonScreen>
+        <section className="shell" style={{ paddingBlock: '140px 160px', display: 'grid', gap: 20 }}>
+          <Skeleton w={60} h={13} />
+          <Skeleton w="min(380px, 80%)" h={52} />
+          <Skeleton w="min(420px, 90%)" h={18} />
+        </section>
+      </SkeletonScreen>
+    )
+  }
 
   return (
     <section className="shell" style={{ paddingBlock: '140px 160px' }}>
