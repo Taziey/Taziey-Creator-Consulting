@@ -75,24 +75,28 @@ export function Hero({ videos }: Props) {
 
       <div className={styles.shell}>
         <div className={styles.grid}>
-          {/* Left column: the headshot, then the two-line intro under it with
-              the hand waving beside the greeting. Hovering anywhere in the
-              column waves the hand. */}
+          {/* Left column: one card holding the headshot, then the two-line
+              intro under it with the hand waving beside the greeting. Hovering
+              anywhere in the card waves the hand. */}
           <div className={styles.intro}>
             <div className={styles.portrait} aria-hidden="true">
               <img className={styles.portraitImg} src="/taziey.png" alt="" />
             </div>
             <div className={styles.hello}>
               <h1 className={styles.greeting}>
-                {copy('home.hero.greeting')}
-                <span
-                  className={styles.wave}
-                  key={wave.tick}
-                  data-waving={wave.waving || undefined}
-                  onAnimationEnd={() => setWave((w) => ({ ...w, waving: false }))}
-                  aria-hidden="true"
-                >
-                  👋
+                {/* The hand hangs off the right of this span rather than
+                    sitting in the line, so only the words are centred. */}
+                <span className={styles.greetingText}>
+                  {copy('home.hero.greeting')}
+                  <span
+                    className={styles.wave}
+                    key={wave.tick}
+                    data-waving={wave.waving || undefined}
+                    onAnimationEnd={() => setWave((w) => ({ ...w, waving: false }))}
+                    aria-hidden="true"
+                  >
+                    👋
+                  </span>
                 </span>
               </h1>
               <p className={styles.tagline}>{copy('home.hero.tagline')}</p>

@@ -8,16 +8,22 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
 }
 
 .intro {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
+  gap: 20px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
 }
 
 .introText {
@@ -30,7 +36,7 @@
 
 .portrait {
   aspect-ratio: 1;
-  max-width: clamp(180px, 19vw, 240px);
+  max-width: clamp(200px, 20vw, 260px);
   flex-shrink: 0;
 }
 
@@ -96,18 +102,23 @@
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 20px;
     align-items: start;
+  }
+  .frame {
+    order: -1;
   }
   .intro {
     flex-direction: row;
+    justify-content: flex-start;
     gap: 22px;
+    padding: 20px 24px;
   }
   .introText {
     align-items: flex-start;
   }
   .portrait {
-    max-width: 128px;
+    max-width: 136px;
   }
 }
 
@@ -130,11 +141,16 @@
 }
 
 @media (max-width: 620px) {
+  .grid {
+    gap: 14px;
+  }
   .portrait {
-    max-width: 92px;
+    max-width: 100px;
   }
   .intro {
     gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--r-md);
   }
   .stripGrid {
     grid-template-columns: 1fr;

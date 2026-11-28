@@ -172,13 +172,17 @@
   color: var(--ink-5);
 }
 
+/* The brand teal (#35E0F1) in both themes, so the channel link reads as a
+   link. The underline is a teal tint that firms up on hover. */
 .channel {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid var(--line-3);
+  border-bottom: 1px solid var(--accent-line);
+  transition: border-color 0.2s ease;
 }
 .channel:hover {
-  color: var(--ink-2);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 /* --- stats --- */
