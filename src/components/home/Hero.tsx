@@ -84,8 +84,7 @@ export function Hero({ videos }: Props) {
             </div>
             <div className={styles.hello}>
               <h1 className={styles.greeting}>
-                {/* The hand hangs off the right of this span rather than
-                    sitting in the line, so only the words are centred. */}
+                {/* The words and the hand are centred together as one line. */}
                 <span className={styles.greetingText}>
                   {copy('home.hero.greeting')}
                   <span

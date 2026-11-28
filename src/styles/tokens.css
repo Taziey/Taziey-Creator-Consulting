@@ -97,6 +97,14 @@
   /* hairline ring that separates a cutout (avatar, thumb) from the page */
   --edge: #ffffff;
 
+  /* the hero intro card (headshot + greeting). In light mode it matches the
+     creator rail panel's grey rather than white; the headshot ring and glow
+     use the deeper teal and a touch more strength so they still pop against
+     grey. */
+  --hero-card-bg: var(--bg-alt);
+  --portrait-ring: rgba(47, 199, 214, 0.85);
+  --portrait-glow: rgba(47, 199, 214, 0.28);
+
   /* status */
   --danger: #a4322c;
   --danger-ink: #8c2b25;
@@ -164,6 +172,10 @@
 
   --sheen: rgba(255, 255, 255, 0.07);
   --edge: rgba(255, 255, 255, 0.14);
+
+  --hero-card-bg: var(--surface);
+  --portrait-ring: rgba(53, 224, 241, 0.75);
+  --portrait-glow: rgba(53, 224, 241, 0.22);
 
   --danger: #f28b84;
   --danger-ink: #f6b3ae;

@@ -191,15 +191,16 @@
   gap: 20px;
   padding: 26px;
   text-align: center;
-  background: var(--surface);
+  background: var(--hero-card-bg);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   box-shadow: 0 26px 60px -24px var(--shadow);
 }
 
 /* A circle crops the cutout so the shoulders end on a clean arc rather than
-   the source frame's straight edges. The disc itself is transparent — the page
-   shows through around his head, with only the teal ring framing it. The
+   the source frame's straight edges. The disc is filled with the card's own
+   colour (--hero-card-bg), so it shows that colour behind the transparent cutout,
+   with only the teal ring framing it. The
    source has his face in its upper half, so it is nudged down to centre the
    face, and mirrored so he faces into the page. */
 .portrait {
@@ -213,9 +214,9 @@
   flex: 0 1 auto;
   border-radius: 50%;
   overflow: hidden;
-  background: transparent;
-  border: 2px solid rgba(53, 224, 241, 0.75);
-  box-shadow: 0 0 26px rgba(53, 224, 241, 0.22);
+  background: var(--hero-card-bg);
+  border: 2px solid var(--portrait-ring);
+  box-shadow: 0 0 26px var(--portrait-glow);
   pointer-events: none;
 }
 
@@ -236,7 +237,7 @@
 }
 
 .greeting {
-  margin: 0;
+  margin: 0 0 0 4px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(30px, 3vw, 38px);
@@ -245,10 +246,9 @@
   text-wrap: balance;
 }
 
-/* Shrink-wraps the words so the hand can hang off their right edge without
-   counting towards the centring. */
+/* Shrink-wraps the words and the hand together, so the whole line — hand
+   included — is what gets centred. */
 .greetingText {
-  position: relative;
   display: inline-block;
 }
 
@@ -261,12 +261,9 @@
   text-wrap: balance;
 }
 
-/* Hangs just past the end of the greeting, out of the flow. It pivots from
-   the wrist like a real wave, growing a little as it goes. */
+/* Sits in the line just after the greeting. It pivots from the wrist like a
+   real wave, growing a little as it goes. */
 .wave {
-  position: absolute;
-  left: 100%;
-  top: 0;
   display: inline-block;
   margin-left: 0.22em;
   font-size: 1.05em;
@@ -312,14 +309,9 @@
     gap: var(--section-gap);
     align-items: start;
   }
-  /* Left-aligned now, so there's no centring for the hand to throw off; it
-     goes back into the line and wraps with the words instead of hanging past
-     the card's edge. */
+  /* Left-aligned now, so the words and hand just wrap as ordinary text. */
   .greetingText {
     display: inline;
-  }
-  .wave {
-    position: static;
   }
   .deck {
     order: -1;

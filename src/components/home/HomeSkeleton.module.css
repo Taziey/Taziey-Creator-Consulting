@@ -24,7 +24,7 @@
   justify-content: center;
   gap: 20px;
   padding: 26px;
-  background: var(--surface);
+  background: var(--hero-card-bg);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
 }
