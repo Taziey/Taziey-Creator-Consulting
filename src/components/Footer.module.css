@@ -51,9 +51,12 @@
 }
 
 @media (max-width: 560px) {
+  .footer {
+    padding-block: 24px;
+  }
   .inner {
     flex-direction: column-reverse;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
 }

@@ -144,8 +144,34 @@
   }
 }
 
+@media (max-width: 900px) {
+  .band {
+    padding-bottom: var(--section-gap);
+  }
+  .head {
+    margin-bottom: 22px;
+    row-gap: 6px;
+  }
+  .grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .head {
+    margin-bottom: 16px;
+  }
+  .sub {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 520px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .meta {
+    margin-top: 9px;
   }
 }

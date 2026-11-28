@@ -97,9 +97,23 @@
   margin-top: 4px;
 }
 
+/* Once the hero stacks it ends on the shared section gap itself, so this
+   section's top padding goes (see Hero.module.css). */
+@media (max-width: 1000px) {
+  .section {
+    padding-top: 0;
+  }
+}
+
 @media (max-width: 900px) {
+  .section {
+    padding-bottom: var(--section-gap);
+  }
   .panel {
     padding: 38px 26px;
+  }
+  .head {
+    margin-bottom: 30px;
   }
   .title {
     font-size: 30px;
@@ -107,6 +121,22 @@
   .page {
     grid-template-columns: repeat(3, 1fr);
     gap: 28px 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .panel {
+    padding: 26px 18px;
+  }
+  .head {
+    margin-bottom: 22px;
+    gap: 14px;
+  }
+  .page {
+    gap: 22px 14px;
+  }
+  .avatar {
+    margin-bottom: 10px;
   }
 }
 

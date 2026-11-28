@@ -177,10 +177,13 @@
 
 /* ---- intro: headshot + greeting ----------------------------------------- */
 
-/* A card with the frame's corners, border and shadow, stretched to the
-   frame's height so the two read as a pair. */
+/* A card with the frame's corners, border and shadow, exactly the frame's
+   height so the two read as a pair. `contain: size` stops the card's content
+   from sizing the row, so the 16/9 frame alone sets the height and the card
+   stretches to it; the headshot then shrinks to whatever room is left. */
 .intro {
   align-self: stretch;
+  contain: size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -201,9 +204,13 @@
    face, and mirrored so he faces into the page. */
 .portrait {
   position: relative;
-  width: min(100%, clamp(200px, 20vw, 260px));
+  /* Sized by height so it can give way in the column: it asks for up to
+     280px and shrinks (keeping its circle) if the card is shorter. */
+  height: clamp(200px, 22vw, 280px);
+  min-height: 0;
+  max-width: 100%;
   aspect-ratio: 1;
-  flex-shrink: 0;
+  flex: 0 1 auto;
   border-radius: 50%;
   overflow: hidden;
   background: transparent;
@@ -225,6 +232,7 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .greeting {
@@ -297,15 +305,33 @@
 /* One column: the carousel moves to the top, and the intro card turns into
    a row — headshot beside the two lines — underneath it. */
 @media (max-width: 1000px) {
+  /* Carousel, intro card and the creator section below read as three
+     sections, so they share one gap. */
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: var(--section-gap);
     align-items: start;
+  }
+  /* Left-aligned now, so there's no centring for the hand to throw off; it
+     goes back into the line and wraps with the words instead of hanging past
+     the card's edge. */
+  .greetingText {
+    display: inline;
+  }
+  .wave {
+    position: static;
   }
   .deck {
     order: -1;
   }
+  /* Stacked, the card sizes to its own content again, and the hero ends on
+     the shared section gap (the creator section below drops its own top
+     padding to match). */
+  .hero {
+    padding-bottom: var(--section-gap);
+  }
   .intro {
+    contain: none;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
@@ -316,6 +342,15 @@
   }
   .portrait {
     width: 136px;
+    height: auto;
+    flex: none;
+  }
+  /* Side by side, the text takes the rest of the row and wraps onto as many
+     lines as it needs (the desktop column's no-shrink rule would keep it on
+     one line and push it out of the card). */
+  .hello {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .tagline {
     margin: 0;
@@ -325,7 +360,7 @@
 
 @media (max-width: 900px) {
   .hero {
-    padding: 36px 0 56px;
+    padding-top: 36px;
   }
   .deck {
     border-radius: var(--r-md);
@@ -333,8 +368,8 @@
 }
 
 @media (max-width: 620px) {
-  .grid {
-    gap: 14px;
+  .hero {
+    padding-top: 20px;
   }
   .intro {
     gap: 16px;
@@ -391,5 +426,32 @@
   }
   .glow {
     display: none;
+  }
+}
+
+/* The smallest phones: the headshot and type step down so the two lines
+   beside it keep enough width to sit inside the card, and a long word is
+   allowed to break rather than push past the edge. */
+@media (max-width: 400px) {
+  .intro {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .portrait {
+    width: 76px;
+  }
+  .greeting {
+    font-size: 22px;
+  }
+  .tagline {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .hello {
+    gap: 4px;
+  }
+  .greeting,
+  .tagline {
+    overflow-wrap: anywhere;
   }
 }

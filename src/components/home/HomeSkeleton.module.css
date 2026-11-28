@@ -13,8 +13,11 @@
   align-items: center;
 }
 
+/* Same trick as the real card: the frame alone sets the row height. */
 .intro {
   align-self: stretch;
+  contain: size;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -102,13 +105,20 @@
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: var(--section-gap);
     align-items: start;
+  }
+  .hero {
+    padding-bottom: var(--section-gap);
+  }
+  .rail {
+    padding-top: 0;
   }
   .frame {
     order: -1;
   }
   .intro {
+    contain: none;
     flex-direction: row;
     justify-content: flex-start;
     gap: 22px;
@@ -124,13 +134,19 @@
 
 @media (max-width: 900px) {
   .hero {
-    padding: 36px var(--gutter) 56px;
+    padding-top: 36px;
+  }
+  .rail,
+  .stats,
+  .strip {
+    padding-bottom: var(--section-gap);
   }
   .stripGrid {
     grid-template-columns: repeat(2, 1fr);
   }
   .stats {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .railGrid {
     grid-template-columns: repeat(3, 1fr);
@@ -141,8 +157,11 @@
 }
 
 @media (max-width: 620px) {
-  .grid {
-    gap: 14px;
+  .hero {
+    padding-top: 20px;
+  }
+  .railPanel {
+    padding: 26px 18px;
   }
   .portrait {
     max-width: 100px;

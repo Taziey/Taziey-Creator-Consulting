@@ -175,8 +175,21 @@
   color-scheme: dark;
 }
 
+/* Vertical space between stacked page sections on smaller screens. Desktop
+   sections keep their own hand-set spacing; from tablet width down every home
+   section uses this one value so the rhythm stays even. */
+:root {
+  --section-gap: 56px;
+}
+
 @media (max-width: 640px) {
   :root {
     --gutter: 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  :root {
+    --section-gap: 36px;
   }
 }

@@ -175,9 +175,21 @@
   }
 }
 
+/* Intro, form and direct channels are spaced by the one shared section gap. */
+@media (max-width: 900px) {
+  .intro {
+    padding-bottom: 0;
+  }
+  .body {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+    gap: var(--section-gap);
+  }
+}
+
 @media (max-width: 700px) {
   .intro {
-    padding-top: 72px;
+    padding-top: 48px;
   }
   .title {
     font-size: 46px;
@@ -194,6 +206,15 @@
   .card,
   .note {
     padding: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro {
+    padding-top: 28px;
+  }
+  .title {
+    margin-bottom: 14px;
   }
 }
 

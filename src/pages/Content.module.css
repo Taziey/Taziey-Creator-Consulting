@@ -232,6 +232,41 @@
   }
 }
 
+/* Tighter vertical rhythm on small screens: less air above the title, and
+   the page ends on the shared section gap. */
+@media (max-width: 900px) {
+  .intro {
+    padding-top: 48px;
+  }
+  .grid,
+  .more,
+  .empty {
+    padding-bottom: var(--section-gap);
+  }
+  .grid--more {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro {
+    padding-top: 28px;
+    padding-bottom: 20px;
+  }
+  .eyebrowSpacing {
+    margin-bottom: 10px;
+  }
+  .title {
+    margin-bottom: 14px;
+  }
+  .filters {
+    padding-bottom: 18px;
+  }
+  .grid {
+    gap: 24px;
+  }
+}
+
 /* ---- loading skeleton ---- */
 .skelStack {
   display: flex;

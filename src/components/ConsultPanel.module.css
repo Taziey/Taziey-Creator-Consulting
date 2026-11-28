@@ -107,6 +107,9 @@
 }
 
 @media (max-width: 900px) {
+  .consult {
+    padding-bottom: var(--section-gap);
+  }
   .panel {
     grid-template-columns: 1fr;
   }
