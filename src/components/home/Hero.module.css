@@ -237,7 +237,7 @@
 }
 
 .greeting {
-  margin: 0 0 0 4px;
+  margin: 0 0 0 6px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(30px, 3vw, 38px);
