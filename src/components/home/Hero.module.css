@@ -309,7 +309,11 @@
     gap: var(--section-gap);
     align-items: start;
   }
-  /* Left-aligned now, so the words and hand just wrap as ordinary text. */
+  /* Left-aligned now, so the words and hand just wrap as ordinary text, and
+     the desktop nudge comes off so the line sits flush with the tagline. */
+  .greeting {
+    margin-left: 0;
+  }
   .greetingText {
     display: inline;
   }
